@@ -22,7 +22,7 @@ it.each([
 ])('recovers from invalid saved ID %s', (id) => {
   localStorage.setItem('selectedTemplateId', id);
   restoreSavedTemplate();
-  expect(useTemplates.getState().activeTemplate.id).toBe('modern');
+  expect(useTemplates.getState().activeTemplate.id).toBe('executive');
 });
 it('restores a valid saved template', () => {
   localStorage.setItem('selectedTemplateId', 'classic');
