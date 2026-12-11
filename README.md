@@ -93,14 +93,58 @@ resume-builder/
 
 ---
 
-## Development
+## Running Locally
+
+### Prerequisites
+
+- Node.js (`>=22.13` recommended; see `.node-version`) and npm
+- Optional: Docker & Docker Compose (for containerized runs)
+
+### 1. Local Development Server
+
+1. Navigate to the application directory:
+   ```sh
+   cd resume-builder
+   ```
+2. Install dependencies:
+   ```sh
+   npm install
+   ```
+3. Start the development server:
+   ```sh
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) (or go straight to [http://localhost:3000/builder](http://localhost:3000/builder)).
+
+### 2. Local Production Build
 
 ```sh
-npm install
-npm run dev
+npm run build
+npm run start
 ```
 
-Quality checks:
+### 3. Run via Docker
+
+```sh
+docker compose up -d --build
+```
+
+Visit [http://localhost:3000](http://localhost:3000) in your browser, and stop the container with `docker compose down`.
+
+### 4. Optional Cloud Storage (Firestore)
+
+Local editing, JSON import/export, and PDF downloads work without any backend setup. To enable **Save to cloud** / **Update in Cloud**, create a `.env.local` file in `resume-builder/` (keep service account keys outside the repo):
+
+```dotenv
+GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/service-account.json
+# Optional; defaults to (default)
+FIRESTORE_DATABASE_ID=(default)
+```
+
+Restart `npm run dev` after updating `.env.local`. See [Running the Environment](RUN_ENVIRONMENT.MD) for Docker credential mounting details.
+
+### 5. Quality Checks
 
 ```sh
 npm run lint
