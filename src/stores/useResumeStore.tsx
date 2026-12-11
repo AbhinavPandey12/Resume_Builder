@@ -2,7 +2,6 @@ import { detachDraft, restoreDraftBaseline } from './resumeDraftStorage';
 import { hydrateBuilderState } from '@/modules/builder/BuilderStateHydration';
 import { useResumeStyleStore } from './useResumeStyleStore';
 import { useSectionTitleStore } from './useSectionTitleStore';
-import { useTemplates } from './useTemplate';
 import { useThemes } from './themes';
 import { AVAILABLE_TEMPLATES, SYSTEM_COLORS, CUSTOM_THEME_COLOR } from '@/helpers/constants';
 
@@ -119,6 +118,5 @@ export const resetResumeDefaults = () => {
   useResumeStyleStore.setState({ past: [], future: [], baseline: null });
   for (const id of Object.keys(AVAILABLE_TEMPLATES))
     useSectionTitleStore.getState().resetTemplate(id);
-  useTemplates.getState().setTemplate(AVAILABLE_TEMPLATES.modern);
   useThemes.setState({ selectedTheme: SYSTEM_COLORS[0], customTheme: CUSTOM_THEME_COLOR });
 };

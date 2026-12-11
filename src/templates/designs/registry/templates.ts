@@ -191,4 +191,45 @@ export const TEMPLATE_REGISTRY: Record<string, TemplateRegistryEntry> = {
     ],
     loadComponent: () => import('@/templates/designs/professional/ProfessionalTemplate'),
   },
+
+  executive: {
+    ...TEMPLATE_METADATA.executive,
+    style: {
+      padding: [16, 16, 16, 16],
+      section: 6,
+      entry: 8,
+      column: 8,
+      body: 10,
+      heading: 10.5,
+      name: 16,
+      lineHeight: 1.35,
+      secondaryColumnPercent: 47,
+    },
+    thumbnail: '/templates/executive.webp',
+    sectionLayout: {
+      regionKeys: [REGION_IDS.left, REGION_IDS.right],
+      defaults: {
+        [REGION_IDS.left]: [
+          SECTION_IDS.education,
+          SECTION_IDS.objective,
+          SECTION_IDS.summary,
+          SECTION_IDS.skills,
+          SECTION_IDS.achievements,
+          SECTION_IDS.awards,
+        ],
+        [REGION_IDS.right]: [SECTION_IDS.work, SECTION_IDS.involvement],
+      },
+    },
+    sectionRules: [
+      { sectionId: SECTION_IDS.education, when: has.education },
+      { sectionId: SECTION_IDS.objective, when: has.basicsObjective },
+      { sectionId: SECTION_IDS.summary, when: has.basicsSummary },
+      { sectionId: SECTION_IDS.skills, when: has.skillsMerged },
+      { sectionId: SECTION_IDS.achievements, when: has.achievements },
+      { sectionId: SECTION_IDS.awards, when: has.awards },
+      { sectionId: SECTION_IDS.work, when: has.work },
+      { sectionId: SECTION_IDS.involvement, when: has.involvement },
+    ],
+    loadComponent: () => import('@/templates/designs/executive/ExecutiveTemplate'),
+  },
 };

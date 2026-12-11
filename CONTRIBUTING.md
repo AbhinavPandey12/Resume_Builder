@@ -4,9 +4,7 @@ Review the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Where to start
 
-View [issues tagged with the _Good First Issues_ label](https://github.com/sadanandpai/resume-builder/labels/good%20first%20issue) to find good first feature requests and bugs to fix.
-
-Visit https://github.com/sadanandpai/resume-builder/issues to view all issues.
+Look for open issues tagged as good first issues to find good first feature requests and bugs to fix.
 
 ---
 

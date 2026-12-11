@@ -6,4 +6,5 @@ export const TEMPLATE_METADATA: Record<string, Pick<TemplateRegistryEntry, 'id' 
   classic: { id: 'classic', name: 'Classic' },
   spotlight: { id: 'spotlight', name: 'Spotlight' },
   professional: { id: 'professional', name: 'Professional' },
+  executive: { id: 'executive', name: 'Executive' },
 };

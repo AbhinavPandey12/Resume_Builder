@@ -70,6 +70,10 @@ const coverage: Record<string, Record<string, string[]>> = {
       'education',
     ],
   },
+  executive: {
+    left: ['education', 'objective', 'summary', 'skills', 'achievements', 'awards'],
+    right: ['work', 'involvement'],
+  },
 };
 const markers: Record<string, string> = {
   summary: 'summary-marker',
@@ -132,9 +136,10 @@ describe('template coverage and destination placement', () => {
     expect(heading).toHaveStyle({ color: '#123456' });
     expect(heading.parentElement!.style.borderBottom).toContain('34, 136, 85');
   });
-  it('exposes only the four supported designs', () => {
+  it('exposes only the supported designs', () => {
     expect(Object.keys(TEMPLATE_REGISTRY).sort()).toEqual([
       'classic',
+      'executive',
       'modern',
       'professional',
       'spotlight',

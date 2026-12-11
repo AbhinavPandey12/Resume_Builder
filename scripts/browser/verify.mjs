@@ -233,7 +233,7 @@ try {
       }
       await context.close();
     }
-    for (const id of ['modern', 'classic', 'spotlight', 'professional']) {
+    for (const id of ['modern', 'classic', 'spotlight', 'professional', 'executive']) {
       const { page, context } = await pageWithSeed(1440, { selectedTemplateId: id });
       await page.goto(base + '/builder');
       await settled(page);
@@ -339,7 +339,7 @@ try {
         {}
       );
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: /^Templates \(4\)/ }).click();
+      await page.getByRole('button', { name: /^Templates \(5\)/ }).click();
       await page.locator('.splide').waitFor();
       await page.locator('.splide').getByAltText('Classic', { exact: true }).click();
       await page.keyboard.press('Escape');

@@ -5,7 +5,7 @@ vi.mock('@/helpers/loadSavedResume', () => ({ loadSavedResume: mocks.load }));
 vi.mock('@/helpers/resumeEditAccess', () => ({ authorizeResumeEdit: mocks.authorize }));
 import SavedBuilderPage from './page';
 const id = 'V1StGXR8_Z5jdHi6B-myT';
-const data = { basics: { name: 'Sadanand' } };
+const data = { basics: { name: 'Jane Doe' } };
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.load.mockImplementation(async () => Response.json(data));

@@ -5,7 +5,7 @@
 1. Open the terminal / command prompt in your system
 1. Clone the repo
    ```
-   $ git clone https://github.com/sadanandpai/resume-builder.git
+   $ git clone <repository-url>
    ```
 1. Install the dependencies
    ```
@@ -55,7 +55,7 @@ Prerequisite: Install [Docker](https://docs.docker.com/engine/install/) with Doc
 1. Open the terminal / command prompt in your system
 1. Clone the repo
    ```
-   $ git clone https://github.com/sadanandpai/resume-builder.git
+   $ git clone <repository-url>
    ```
 1. Run the below command in the terminal from within the cloned project directory
 

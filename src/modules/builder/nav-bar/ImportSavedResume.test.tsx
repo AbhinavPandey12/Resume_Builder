@@ -24,7 +24,7 @@ const props = () => ({
   onResult: vi.fn(),
 });
 it('waits for hydration then fetches and populates saved data', async () => {
-  const json = { basics: { name: 'Sadanand' } };
+  const json = { basics: { name: 'Jane Doe' } };
   const fetch = vi.fn().mockResolvedValue(Response.json(json));
   vi.stubGlobal('fetch', fetch);
   const p = props();
@@ -67,7 +67,7 @@ it('does not apply a response after unmount', async () => {
 it('loads saved data in production', async () => {
   vi.stubEnv('NODE_ENV', 'production');
   state.ready = true;
-  const json = { basics: { name: 'Sadanand' } };
+  const json = { basics: { name: 'Jane Doe' } };
   const fetch = vi.fn().mockResolvedValue(Response.json(json));
   vi.stubGlobal('fetch', fetch);
   const p = props();

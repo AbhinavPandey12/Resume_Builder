@@ -150,14 +150,18 @@ it('resets to a complete default draft and removes the cloud association and loc
   const { useBasicDetails } = await import('./basic');
   const { useCloudResumeStore } = await import('./useCloudResumeStore');
   const { useResumeStyleStore } = await import('./useResumeStyleStore');
+  const { useTemplates } = await import('./useTemplate');
+  const { AVAILABLE_TEMPLATES } = await import('@/helpers/constants');
   const { resetResumeDefaults } = await import('./useResumeStore');
   const defaults = (await import('@/helpers/constants/resume-data.json')).default;
   await hydrateBuilderState();
+  useTemplates.getState().setTemplate(AVAILABLE_TEMPLATES.executive);
   useBasicDetails.getState().reset({ ...useBasicDetails.getState().values, name: 'Cloud version' });
   useResumeStyleStore.getState().commit({ density: 'compact' });
   saveDraftBaseline('saved');
   useCloudResumeStore.getState().setId('saved', 'a7B2');
   resetResumeDefaults();
+  expect(useTemplates.getState().activeTemplate.id).toBe('executive');
   expect(useBasicDetails.getState().values.name).toBe(defaults.basics.name);
   expect(useResumeStyleStore.getState().settings).toEqual({});
   expect(useCloudResumeStore.getState().id).toBeNull();
@@ -165,6 +169,7 @@ it('resets to a complete default draft and removes the cloud association and loc
   expect(readDraft().resumeId).toBeNull();
   expect(localStorage.getItem(savedResumeKey('saved'))).toBeNull();
   await hydrateBuilderState(true);
+  expect(useTemplates.getState().activeTemplate.id).toBe('executive');
   expect(useBasicDetails.getState().values).toEqual(defaults.basics);
   expect(useResumeStyleStore.getState().settings).toEqual({});
 });

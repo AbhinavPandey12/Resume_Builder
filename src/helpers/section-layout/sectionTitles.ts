@@ -42,4 +42,14 @@ export const TEMPLATE_SECTION_TITLES: Record<string, Record<string, string>> = {
     education: 'Education',
     skills: 'Skills',
   },
+  executive: {
+    education: 'Education & Qualifications',
+    objective: 'Career Objective',
+    summary: 'Profile Summary',
+    skills: 'Technical Skills',
+    achievements: 'Industries & Achievements',
+    awards: 'Awards & Certifications',
+    work: 'Experience & Projects',
+    involvement: 'Key Projects',
+  },
 };

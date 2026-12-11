@@ -19,7 +19,7 @@ it.each(['development', 'production'])(
   'returns saved JSON without caching in %s',
   async (environment) => {
     vi.stubEnv('NODE_ENV', environment);
-    const json = { basics: { name: 'Sadanand' }, __metadata: { template: 'modern' } };
+    const json = { basics: { name: 'Jane Doe' }, __metadata: { template: 'modern' } };
     mocks.get.mockResolvedValue({
       exists: true,
       data: () => ({
@@ -56,7 +56,7 @@ it('handles database failure', async () => {
 
 it('preserves case when loading a Nano ID', async () => {
   const nanoId = 'V1StGXR8_Z5jdHi6B-myT';
-  const json = { basics: { name: 'Sadanand' } };
+  const json = { basics: { name: 'Jane Doe' } };
   mocks.get.mockResolvedValue({
     exists: true,
     data: () => ({

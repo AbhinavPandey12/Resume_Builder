@@ -73,7 +73,7 @@ describe('resume export storage', () => {
     async (environment) => {
       vi.stubEnv('NODE_ENV', environment);
       const resume = {
-        basics: { name: 'Sadanand' },
+        basics: { name: 'Jane Doe' },
         work: [],
         __metadata: {
           ...legacyMetadata,

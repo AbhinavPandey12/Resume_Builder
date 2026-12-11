@@ -6,11 +6,11 @@ import { ExperienceProfile } from './ExperienceProfile';
 import { SpotlightProfile } from './SpotlightProfile';
 import type { ProfileBasics } from '../types';
 
-const url = 'https://github.com/sadanandpai/';
+const url = 'https://github.com/janedoe/';
 const basics: ProfileBasics = {
-  name: 'Sadanand Pai',
+  name: 'Jane Doe',
   profiles: [
-    { network: 'github', username: 'sadanandpai', url },
+    { network: 'github', username: 'janedoe', url },
     { network: 'linkedin', username: '', url: '' },
   ],
 };
@@ -27,7 +27,7 @@ describe.each([CenteredProfile, ModernProfile, ExperienceProfile, SpotlightProfi
         expect(links[0]).toHaveAttribute('href', url);
         expect(links[0].querySelector('svg')).not.toBeNull();
         if (socialLinksDisplay === 'icons-and-url') {
-          expect(links[0]).toHaveTextContent('github.com/sadanandpai');
+          expect(links[0]).toHaveTextContent('github.com/janedoe');
         } else {
           expect(links[0]).toHaveTextContent('');
           expect(links[0]).toHaveAccessibleName('github');
